@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="notifybridge_secure_prefs.xml" />
+    <exclude domain="sharedpref" path="notifybridge_pin_prefs.xml" />
+    <exclude domain="database" path="notifybridge.db" />
+    <exclude domain="database" path="notifybridge.db-wal" />
+    <exclude domain="database" path="notifybridge.db-shm" />
+</full-backup-content>
