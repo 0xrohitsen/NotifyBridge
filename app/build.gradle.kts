@@ -7,14 +7,35 @@ plugins {
 
 android {
   namespace = "com.notifybridge.app"
-  compileSdk { version = release(36) { minorApiLevel = 1 } }
+  compileSdk = 36
 
   defaultConfig {
     applicationId = "com.notifybridge.app"
     minSdk = 24
-    targetSdk = 36
+    targetSdk = 35
     versionCode = 1
     versionName = "1.0"
+  }
+
+  signingConfigs {
+    create("release") {
+      val envPath = System.getenv("KEYSTORE_PATH")
+      val storePass = System.getenv("STORE_PASSWORD")
+      val alias = System.getenv("KEY_ALIAS")
+      val keyPass = System.getenv("KEY_PASSWORD")
+      if (!envPath.isNullOrBlank() && !storePass.isNullOrBlank() && !alias.isNullOrBlank() && !keyPass.isNullOrBlank()) {
+        val ksFile = file(envPath)
+        if (ksFile.exists()) {
+          storeFile = ksFile
+          storePassword = storePass
+          keyAlias = alias
+          keyPassword = keyPass
+          enableV1Signing = true
+          enableV2Signing = true
+          enableV3Signing = true
+        }
+      }
+    }
   }
 
   buildTypes {
@@ -22,6 +43,10 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      val releaseSigning = signingConfigs.getByName("release")
+      if (releaseSigning.storeFile != null) {
+        signingConfig = releaseSigning
+      }
     }
   }
   compileOptions {
